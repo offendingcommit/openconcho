@@ -165,7 +165,8 @@ export function usePeer(workspaceId: string, peerId: string) {
 		queryFn: async () => {
 			const { data, error } = await client.current.POST("/v3/workspaces/{workspace_id}/peers", {
 				params: { path: { workspace_id: workspaceId } },
-				body: { id: peerId, metadata: {} },
+				// Honcho replaces existing metadata whenever the request supplies it.
+				body: { id: peerId },
 			});
 			return data ?? err(error);
 		},
